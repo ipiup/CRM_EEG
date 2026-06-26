@@ -168,7 +168,7 @@ def read_xdf_file(fname):
 def extract_events(raw,event):
     start_event = raw.annotations.onset[raw.annotations.description == f"Start{event}"][0]
     end_event = raw.annotations.onset[raw.annotations.description == f"End{event}"][0]
-    data = raw.copy().crop(tmin=start_event, tmax=end_event)
+    data = raw.crop(tmin=start_event, tmax=end_event)
     return(data)
 
 
@@ -177,14 +177,14 @@ if __name__ == "__main__":
     
     xdf_files = glob.glob(os.path.join(folder, '**', '*.xdf'), recursive=True) # tous les fichiers xdf du dossier
     print(xdf_files)
-    xdf_files = xdf_files[:10]  # on réduit le nombre de fichiers pour tester
+    xdf_files = xdf_files[:2]  # on réduit le nombre de fichiers pour tester
 
     for xdf in xdf_files:
         ID = re.search(r'eeg\\subS(.*?)_sess', xdf).group(1)
         raw = read_xdf_file(xdf)
         # Split events CRM and RS
-        raw_CRM = extract_events(raw,"CRM")
-        raw_RS = extract_events(raw,"_RS")
+        raw_CRM = extract_events(raw.copy(),"CRM")
+        raw_RS = extract_events(raw.copy(),"_RS")
         # Save as fif file
         outputfolder_p = os.path.join(outputfolder, f"S{ID}")
         os.makedirs(outputfolder_p, exist_ok=True)
