@@ -3,6 +3,10 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+#eeg data
+*.fif
+*.xdf
+
 # C extensions
 *.so
 
